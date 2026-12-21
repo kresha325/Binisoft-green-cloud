@@ -1,0 +1,81 @@
+
+> binisoft-green-cloud@0.5.0 test
+> node tests/integration.mjs
+
+PASS unauthenticated blocked
+PASS create tenant a
+PASS create tenant b
+PASS admin cannot create tenant
+PASS super cannot access inventory
+PASS receive
+PASS tenant B sees no batches
+PASS cross tenant mutation
+PASS used
+PASS waste
+PASS stock 10 kg
+PASS negative stock blocked
+PASS staff creation
+PASS staff cannot create users
+PASS staff scoped inventory
+PASS supplier creation
+PASS supplier isolation
+PASS staff supplier denied
+PASS cross tenant publishing denied
+PASS publish
+PASS public lot
+PASS private cost not exposed
+PASS revoke
+PASS revoked token denied
+PASS energy reading
+PASS duplicate reading
+PASS invalid date
+PASS resource isolation
+PASS report waste kg
+PASS report waste cost
+PASS report energy
+PASS report tenant isolation
+PASS linked supplier
+PASS supplier link persisted
+PASS foreign supplier denied
+PASS recipe created
+PASS recipe isolation
+PASS recipe sale
+PASS FEFO earlier lot exhausted
+PASS FEFO remaining lot
+PASS insufficient recipe stock
+PASS rollback preserves stock
+PASS foreign recipe blocked
+PASS QR response
+PASS QR SVG type
+PASS QR has modules
+PASS foreign QR denied
+PASS missing baseline not zero
+PASS baseline reading
+PASS complete energy difference
+PASS water reading
+PASS cost recorded
+PASS cost without reading denied
+PASS staff cannot set cost
+PASS recycling stored
+PASS food cannot double count recycling
+PASS recycling isolated
+PASS missing carbon factor is null
+PASS factor saved
+PASS staff factor denied
+PASS social evidence
+PASS governance evidence
+PASS carbon estimated
+PASS carbon incomplete
+PASS water total
+PASS energy cost coverage
+PASS recycling total
+PASS social report
+PASS governance report
+PASS ESG isolated
+PASS no foreign emissions
+PASS trace timeline
+PASS trace tenant isolated
+PASS ESG invalid range
+PASS logout
+PASS session invalidated
+All integration tests passed.
