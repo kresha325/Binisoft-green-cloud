@@ -51,3 +51,8 @@ Tests: `node tests/integration.mjs` (52 passing checks, includes regression test
 - Admin controls factor/cost/evidence; staff can record recycling; tenant filtering is enforced at the API.
 - Additive SQLite migration. Back up real databases before upgrading. No production data included in repository.
 - PostgreSQL/Neon integration and public deployment require separate validation. No IoT or automated audit assurance.
+
+### Optional PostgreSQL (Neon)
+Install locked dependencies with `npm ci`. SQLite remains the local default. Set `DATABASE_URL` to a dedicated PostgreSQL database to use the asynchronous PostgreSQL adapter. Production requires DATABASE_URL; it never silently falls back to ephemeral SQLite. First startup creates additive tables and requires ADMIN_EMAIL / ADMIN_PASSWORD only if no super admin exists. Configure secrets in the hosting dashboard, never in Git. Set NODE_ENV=production, HOST=0.0.0.0, COOKIE_SECURE=1, and the public HTTPS origin for QR labels. Health endpoint: /health (database connectivity).
+
+`npm test` defaults to SQLite; `TEST_DATABASE_URL` runs the same tests against a **disposable empty** PostgreSQL database, not production. An existing SQLite database is not automatically copied to PostgreSQL; preserve it and plan an explicit verified migration before switching. No Firebase authentication or synchronization is implemented; Firebase may later be used as an optional separate notification provider.
