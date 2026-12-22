@@ -1,7 +1,10 @@
+v0.6 test results — 2026-12-22
+SQLite: 130/130 checks passed.
+PostgreSQL: 130/130 checks passed (local PostgreSQL 19 beta, not Neon).
+Upgrade: populated SQLite v0.5 to v0.6 passed.
+Browser end-to-end and hosted production not tested.
 
-> binisoft-green-cloud@0.5.0 test
-> node tests/integration.mjs
-
+SQLite assertions:
 PASS unauthenticated blocked
 PASS create tenant a
 PASS create tenant b
@@ -76,6 +79,191 @@ PASS no foreign emissions
 PASS trace timeline
 PASS trace tenant isolated
 PASS ESG invalid range
+PASS utility API anonymous blocked
+PASS utility API super blocked
+PASS adapter status is inactive
+PASS sync never claims connection
+PASS staff cannot create provider
+PASS adapter kind mismatch
+PASS provider created
+PASS provider isolation
+PASS foreign provider rejected
+PASS meter created
+PASS meter isolation
+PASS foreign reading rejected
+PASS unit mismatch
+PASS reading day 1
+PASS reading day 2
+PASS reading day 3
+PASS reading day 4
+PASS reading day 5
+PASS reading day 6
+PASS reading day 7
+PASS reading day 8
+PASS duplicate meter reading
+PASS CSV foreign tenant denied
+PASS CSV imported
+PASS CSV replay rejected
+PASS CSV all or nothing
+PASS CSV rollback
+PASS invoice foreign denied
+PASS invalid PDF rejected
+PASS foreign PDF denied
+PASS PDF preview
+PASS PDF text extracted
+PASS PDF requires review
+PASS preview does not create invoice
+PASS PDF confirmed
+PASS PDF duplicate rejected
+PASS analytics status
+PASS daily consumption separated
+PASS anomaly detection
+PASS invoice cost
+PASS partial invoice excluded
+PASS 30-day cost forecast
+PASS foreign analytics blocked
+PASS analytics tenant isolation
+PASS ESG PDF response
+PASS ESG PDF content type
+PASS ESG PDF signature
+PASS ESG PDF unauthorized
+PASS foreign meter update blocked
+PASS meter update
+PASS meter history kept
+PASS foreign PDF draft rejected even with own meter
+PASS forecast missing history is null
+PASS second tenant PDF generated
 PASS logout
 PASS session invalidated
-All integration tests passed.
+
+PostgreSQL assertions:
+PASS unauthenticated blocked
+PASS create tenant a
+PASS create tenant b
+PASS admin cannot create tenant
+PASS super cannot access inventory
+PASS receive
+PASS tenant B sees no batches
+PASS cross tenant mutation
+PASS used
+PASS waste
+PASS stock 10 kg
+PASS negative stock blocked
+PASS staff creation
+PASS staff cannot create users
+PASS staff scoped inventory
+PASS supplier creation
+PASS supplier isolation
+PASS staff supplier denied
+PASS cross tenant publishing denied
+PASS publish
+PASS public lot
+PASS private cost not exposed
+PASS revoke
+PASS revoked token denied
+PASS energy reading
+PASS duplicate reading
+PASS invalid date
+PASS resource isolation
+PASS report waste kg
+PASS report waste cost
+PASS report energy
+PASS report tenant isolation
+PASS linked supplier
+PASS supplier link persisted
+PASS foreign supplier denied
+PASS recipe created
+PASS recipe isolation
+PASS recipe sale
+PASS FEFO earlier lot exhausted
+PASS FEFO remaining lot
+PASS insufficient recipe stock
+PASS rollback preserves stock
+PASS foreign recipe blocked
+PASS QR response
+PASS QR SVG type
+PASS QR has modules
+PASS foreign QR denied
+PASS missing baseline not zero
+PASS baseline reading
+PASS complete energy difference
+PASS water reading
+PASS cost recorded
+PASS cost without reading denied
+PASS staff cannot set cost
+PASS recycling stored
+PASS food cannot double count recycling
+PASS recycling isolated
+PASS missing carbon factor is null
+PASS factor saved
+PASS staff factor denied
+PASS social evidence
+PASS governance evidence
+PASS carbon estimated
+PASS carbon incomplete
+PASS water total
+PASS energy cost coverage
+PASS recycling total
+PASS social report
+PASS governance report
+PASS ESG isolated
+PASS no foreign emissions
+PASS trace timeline
+PASS trace tenant isolated
+PASS ESG invalid range
+PASS utility API anonymous blocked
+PASS utility API super blocked
+PASS adapter status is inactive
+PASS sync never claims connection
+PASS staff cannot create provider
+PASS adapter kind mismatch
+PASS provider created
+PASS provider isolation
+PASS foreign provider rejected
+PASS meter created
+PASS meter isolation
+PASS foreign reading rejected
+PASS unit mismatch
+PASS reading day 1
+PASS reading day 2
+PASS reading day 3
+PASS reading day 4
+PASS reading day 5
+PASS reading day 6
+PASS reading day 7
+PASS reading day 8
+PASS duplicate meter reading
+PASS CSV foreign tenant denied
+PASS CSV imported
+PASS CSV replay rejected
+PASS CSV all or nothing
+PASS CSV rollback
+PASS invoice foreign denied
+PASS invalid PDF rejected
+PASS foreign PDF denied
+PASS PDF preview
+PASS PDF text extracted
+PASS PDF requires review
+PASS preview does not create invoice
+PASS PDF confirmed
+PASS PDF duplicate rejected
+PASS analytics status
+PASS daily consumption separated
+PASS anomaly detection
+PASS invoice cost
+PASS partial invoice excluded
+PASS 30-day cost forecast
+PASS foreign analytics blocked
+PASS analytics tenant isolation
+PASS ESG PDF response
+PASS ESG PDF content type
+PASS ESG PDF signature
+PASS ESG PDF unauthorized
+PASS foreign meter update blocked
+PASS meter update
+PASS meter history kept
+PASS foreign PDF draft rejected even with own meter
+PASS forecast missing history is null
+PASS second tenant PDF generated
+PASS logout
+PASS session invalidated

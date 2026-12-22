@@ -1,0 +1,13 @@
+import {spawn} from 'node:child_process';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+const old=process.argv[2];if(!old)throw Error('Pass path to v0.5 source tree');
+const newer=fileURLToPath(new URL('../',import.meta.url)),dir=await mkdtemp(join(tmpdir(),'gc-upgrade-')),db=join(dir,'pilot.db'),port=18764,pw='Migration-test-only-123';
+let p;const stop=async()=>{if(p){if(p.exitCode===null){p.kill();await new Promise(r=>p.once('exit',r));}p=null;}};
+async function start(cwd){p=spawn(process.execPath,['server.mjs'],{cwd,env:{...process.env,NODE_ENV:'test',DATABASE_URL:'',PORT:String(port),DB_PATH:db,ADMIN_EMAIL:'root@example.test',ADMIN_PASSWORD:pw},stdio:['ignore','pipe','inherit']});await new Promise((r,j)=>{p.stdout.once('data',r);p.once('exit',()=>j(Error('start failed')));});}
+async function req(path,method='GET',data,cookie=''){const r=await fetch('http://127.0.0.1:'+port+path,{method,headers:{'Content-Type':'application/json',Cookie:cookie},body:data===undefined?undefined:JSON.stringify(data)});return {status:r.status,data:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]};}
+async function login(email){const r=await req('/api/login','POST',{email,password:pw});assert.equal(r.status,200);return r.cookie;}
+try{await start(old);const root=await login('root@example.test');assert.equal((await req('/api/tenants','POST',{name:'Pilot',email:'pilot@example.test',password:pw},root)).status,201);const a=await login('pilot@example.test');const batch=await req('/api/batches','POST',{product:'Pule',supplier:'Test',lot:'L1',expiry:'2099-01-01',quantity:10,cost:4},a);assert.equal(batch.status,201);assert.equal((await req('/api/movements','POST',{batchId:batch.data.id,type:'waste',quantity:2,reason:'test'},a)).status,201);assert.equal((await req('/api/resources','POST',{kind:'water',day:'2026-12-08',amount:100},a)).status,201);await stop();await start(newer);const after=await login('pilot@example.test');const state=await req('/api/state','GET',undefined,after);assert.equal(state.data.batches[0].remaining,8);assert.equal(state.data.events.length,2);const esg=await req('/api/esg?from=2026-12-08&to=2026-12-08','GET',undefined,after);assert.equal(esg.data.resources[1].total,100);const provider=await req('/api/utility/providers','POST',{name:'Utility',kind:'water',adapter:'manual'},after);assert.equal(provider.status,201);console.log('PASS populated v0.5 SQLite upgrade preserves account, batch, movements and readings; utility tables available');}finally{await stop();await rm(dir,{recursive:true,force:true});}

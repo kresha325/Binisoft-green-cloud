@@ -28,7 +28,7 @@ async function report(tenant,from,to){
  const evidence=(await all('SELECT day,pillar,topic,details,evidence FROM esg_evidence WHERE tenant=? AND day BETWEEN ? AND ? ORDER BY day',tenant,from,to));
  return {from,to,generatedAt:new Date().toISOString(),resources,foodWaste:{recordedKg:base.wasteKg,recordedCostEUR:base.wasteCost,byReason:foodWaste},recycling,carbon,social:evidence.filter(e=>e.pillar==='S'),governance:evidence.filter(e=>e.pillar==='G'),limitations:['Recorded values only; missing records do not prove zero consumption or waste.','Recycling excludes food waste; no diversion rate without total waste denominator.','Carbon is not a verified inventory and excludes Scope 1 and Scope 3.','ESG operational summary; not an assured or regulatory-compliant disclosure.']};
 }
-return async function route(req,res,u,p,m){
+const route=async function route(req,res,u,p,m){
  const t=u.tenant;
  if(p==='/api/resource-costs'&&m==='POST'){admin(u);const b=await body(req),d=day(b.day);if(!['energy','water'].includes(b.kind))fail(400,'Resurs i pavlefshëm');if(!(await get('SELECT id FROM resource_readings WHERE tenant=? AND kind=? AND day=?',t,b.kind,d)))fail(404,'Matja nuk ekziston');(await run('INSERT INTO resource_costs VALUES(?,?,?,?,?)',t,b.kind,d,num(b.cost),str(b.source,250)));return json(res,201,{ok:true});}
  if(p==='/api/resource-details'&&m==='GET')return json(res,200,(await all('SELECT r.kind,r.day,r.amount,c.cost,c.source FROM resource_readings r LEFT JOIN resource_costs c ON c.tenant=r.tenant AND c.kind=r.kind AND c.day=r.day WHERE r.tenant=? ORDER BY r.day DESC',t)));
@@ -44,4 +44,5 @@ return async function route(req,res,u,p,m){
  }
  return false;
 };
+return {route,report};
 }
